@@ -1,0 +1,263 @@
+body {
+  font-family: "Tiktok Sans", system-ui, sans-serif;
+  max-width: 520px;
+  margin: 24px auto;
+  padding: 0 16px;
+  background-color: #f8f6ee;
+  background-image: radial-gradient(#C96F4F5E 1px, transparent 1px);
+  background-size: 12px 12px;
+}
+
+.page {
+  margin: 70px 15px;
+  padding: 20px;
+  text-align: center;
+  background-color: #2e342f;
+  color: #ffffff;
+  border-radius: 20px;
+  box-shadow: 5px 4px 20px 2px #6B7F5BB3;
+  position: relative;
+}
+
+.judul {
+  padding-top: 20px;
+  border-top: 0.5px solid #f8f6ee;
+}
+
+.hidden {
+  display: none;
+}
+
+.logo {
+  font-size: 40px;
+}
+
+.info {
+  font-size: 8px;
+  line-height: 1;
+}
+
+.caveat {
+  font-family: "Caveat";
+  color: #d9c9b2;
+  font-weight: 100;
+  position: absolute;
+  transform: translate(-90%, 40%);
+  z-index: 100;
+  white-space: nowrap;
+}
+
+.huruf {
+  background-color: #6b7f5b;
+  color: #ffffff;
+  font-size: 30px;
+  font-weight: 700;
+  padding: 5px 12px;
+}
+
+.baris {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+  justify-content: center;
+}
+
+.badge {
+  padding: 4px 10px;
+  border-radius: 5px;
+  background: #b36f57;
+  font-size: 13px;
+}
+
+.kolom-jawaban {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px dashed #b36f57;
+  border-radius: 8px;
+  font-size: 22px;
+  letter-spacing: 4px;
+  font-weight: 700;
+  display: flex;
+  align-content: center;
+  justify-content: center;
+  align-items: center;
+  background-color: #f8f6ee;
+  color: #6b7f5b;
+}
+
+.kolom-jawaban:not(:empty) {
+  border: 2px solid #C57A60EB;
+}
+
+button {
+  border-style: none;
+  border-radius: 5px;
+  font-family: "Tiktok Sans", system-ui, sans-serif;
+}
+
+.tombol {
+  background-color: #B36F57;
+  font-size: 25px;
+  padding: 10px 14px;
+  color: #f8f6ee;
+  font-family: "Tiktok Sans", sans-serif, serif;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 4px 5px 0px #894A34;
+}
+
+.tombol:active {
+  transform: translate(4px, 5px);
+  box-shadow: 0 0 0 #894A3400;
+}
+
+dialog {
+  border: none;
+  border-radius: 12px;
+  padding: 20px;
+  max-width: 300px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.status-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  margin: 12px 0 16px;
+}
+
+.kotak-status {
+  padding: 5px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  background: #f8fafc;
+  text-align: center;
+  display: flex;
+  align-content: center;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.kotak-status small {
+  display: block;
+  font-size: 13px;
+  background-color: #2e342f;
+  border-radius: 8px;
+  padding: 7px;
+}
+
+.kotak-status strong {
+  font-size: 15px;
+  color: #0f172a;
+}
+
+.mark {
+  background-color: #B36F57;
+  color: inherit;
+}
+
+ol {
+  text-align: left;
+}
+
+#popup-tutup {
+  margin: 3px;
+  background-color: #2e342f;
+  color: #f8f6ee;
+  font-weight: 500;
+  font-size: 15px;
+  padding: 7px 9px;
+}
+
+#btn-hapus {
+  background-color: #D02A2A;
+  color: #f8f6ee;
+  font-size: 16px;
+  padding: 7px 12px;
+}
+
+#btn-hapus:hover {
+  border: 1px solid #f8f6ee;
+}
+
+#btn-cek {
+  background-color: #4B99EB;
+  color: #f8f6ee;
+  font-size: 16px;
+  padding: 7px 12px;
+}
+
+:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  transform: scale(0.95);
+}
+
+.btn-ganti {
+  display: flex;
+  align-content: center;
+  justify-content: space-between;
+}
+
+#gantiKata {
+  font-size: 15px;
+  padding: 9px 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#gantiKata:hover {
+  background-color: #000000;
+  color: #ffffff;
+}
+
+#gantiKata:active {
+  background-color: #000000;
+  color: #ffffff;
+}
+
+#gantiFlash {
+  font-size: 15px;
+  padding: 9px 15px;
+  font-weight: bold;
+  cursor: pointer;
+  background-color: #b36f57;
+  color: #ffffff;
+}
+
+.judul-popup {
+  margin-top: 5px;
+  margin-bottom: 10px;
+  font-size: 20px;
+  text-align: center;
+  font-weight: bold;
+  border: 1px solid #000000;
+  border-radius: 15px;
+}
+
+#popup-judul {
+  font-size: 30px;
+  margin-top: 0;
+}
+
+#level {
+  color: #f8f6ee;
+  background-color: #2e342f;
+  border-radius: 5px;
+  padding: 2px 5px;
+}
+
+#arti {
+  padding-bottom: 5px;
+}
+
+#contoh {
+  padding-top: 0;
+}
+
+.flash-card

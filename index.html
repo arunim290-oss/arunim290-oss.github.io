@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Tebak Anagram Bahasa Inggris</title>
+  <link rel="stylesheet" href="style.css">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&display=swap" rel="stylesheet">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=TikTok+Sans:opsz,wght@12..36,300..900&display=swap" rel="stylesheet">
+</head>
+<body>
+  <main>
+    
+    <section id="page1" class="page">
+      <div class="logo">🧭</div>
+      <h1>Tebak Anagram <span class="caveat">Bahasa Inggris</span></h1>
+     <p>Rangkailah huruf yang diberikan menjadi sebuah kata utuh yang memiliki arti!</p>
+  
+     <p class="info">Tekan "Lanjut" untuk mulai membaca petunjuk permainan.</p>
+     <button onclick="lanjut()" class="tombol">Lanjut</button>
+    </section>
+    
+    <section id="page2" class="page hidden">
+      <h2>🤔 Apa itu Anagram?</h2>
+      <p>Anagram adalah permainan kata atau susunan kata baru yang dibuat dengan mengacak ulang seluruh huruf dari kata atau frasa asal dan <mark class="mark">masing-masing huruf dipakai tepat satu kali</mark>.</p>
+      <h2 class="judul">📢 Cara Bermain :</h2>
+      <ol type="1">
+        <li>Tekan tombol huruf yg tersedia.</li>
+        <li>Setelah semua tombol tertekan, maka kamu bisa mengecek kata yang berhasil kamu susun.</li>
+        <li>Jika kata itu memang ada, maka kamu akan mendapat kejutan.</li>
+        <li>Jika tidak ada, silahkan mencoba lagi. 🙂‍↕️</li>
+      </ol>
+      
+      <p class="info">Tekan "Mulai" untuk memulai game.</p>
+      <button onclick="mulai()" class="tombol">Mulai</button>
+    </section>
+
+    <section id="page3" class="hidden page">
+      
+      <div class="logo">🎯</div>
+      
+      <div class="status-grid">
+        <div class="kotak-status">
+          <small>✨</small>
+          <strong id="nilai-poin">0</strong>
+        </div>
+        <div class="kotak-status">
+          <small>🎴</small>
+          <strong id="jumlah-flashcard">0</strong>
+        </div>
+      </div>
+      
+      <div id="daftar-tertebak" class="baris"></div>
+      <div id="kolom-jawaban" class="kolom-jawaban"></div>
+      <div id="tombol-huruf" class="baris"></div>
+      
+      <div class="baris">
+        <button id="btn-hapus">Hapus</button>
+        <button id="btn-cek" disabled>Cek</button>
+      </div>
+      
+      <div class="btn-ganti">
+        <button id="gantiFlash" onclick="keFlashPage()">Flashcard-ku</button>
+        <button id="gantiKata">Ganti —></button>
+      </div>
+      
+    </section>
+    
+    <section id="flashPage" class="hidden">
+      
+      <h2>Koleksi Flashcard</h2>
+      
+      <template id="template-flashcard">
+        <div class="flash-card">
+          <h3 class="kata-ada"></h3>
+          <span class="jenis-kata"></span>
+          <span class="level-kata"></span>
+          <p class="arti-kata"></p>
+          <p class="contoh-kalimat"></p>
+        </div>
+      </template>
+      
+      <div id="wadahFlashCard" class="flash-card"></div>
+      <button id="btn-kembali" class="kembali">Kembali</button>
+    </section>
+
+  <dialog id="popup">
+    <p id="judul" class="judul-popup"></p>
+    <h3 id="kata"></h3>
+    <span id="level"></span>
+    <p id="arti"></p><br><br>
+    <p id="contoh"></p>
+    <button id="popup-tutup">Tutup</button>
+  </dialog>
+  </main>
+
+  <script src="main.js"></script>
+  
+</body>
+</html>
