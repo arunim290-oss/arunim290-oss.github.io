@@ -58,7 +58,7 @@ const DATA_KATA = [
     id: 6, 
     kata: "OPTS",
     arti: "memilih, memutuskan",
-    jenis: "verb (s/es)",
+    jenis: "verb (-s/es)",
     level: "C1",
     contoh: "She always opts for iced tea instead of coffee."
   },
@@ -71,41 +71,177 @@ const DATA_KATA = [
     level: "B1",
     contoh: "We skate at the park every Sunday."
   },
-  { id: 9, kata: "STAKE" },
-  { id: 10, kata: "STEAK" },
-  { id: 11, kata: "TAKES" },
-  { id: 12, kata: "TEAKS" },
-  { id: 13, kata: "KETAS" },
+  { 
+    id: 8, 
+    kata: "STAKE",
+    arti: "taruhan",
+    jenis: "noun",
+    level: "B2",
+    contoh: "The players raised the stake before the final round."
+  },
+  { 
+    id: 9,
+    kata: "STEAK",
+    arti: "daging sapi atau ikan yang dipotong tipis.",
+    jenis: "noun",
+    level: "A2",
+    contoh: "Shall we have steak for dinner?"
+  },
+  { 
+    id: 10, 
+    kata: "TAKES",
+    arti: "mengambil",
+    jenis: "verb (-s/es)",
+    level: "B1",
+    contoh: "She takes a notebook from her bag before class."
+  },
+  { 
+    id: 11, 
+    kata: "TEAKS",
+    arti: "kayu-kayu jati",
+    jenis: "noun (plural)",
+    level: "C1",
+    contoh: "Several old teaks stand along the road to Cepu."
+  },
   
-  { id: 14, kata: "ALERTING" },
-  { id: 15, kata: "ALTERING" },
-  { id: 16, kata: "INTEGRAL" },
-  { id: 17, kata: "RELATING" },
-  { id: 18, kata: "TRIANGLE" },
-  { id: 19, kata: "TANGLIER" },
-  { id: 20, kata: "TERAGLIN" },
+  { 
+    id: 12, 
+    kata: "ALERTING",
+    arti: "peringatan",
+    jenis: "verb (-ing)",
+    level: "C2",
+    contoh: "Early alerting is crucial when heavy rain raises the risk of flooding."
+  },
+  { 
+    id: 13, 
+    kata: "ALTERING",
+    arti: "mengubah, memodifikasi (biasanya hanya sedikit perubahan yg terjadi)",
+    jenis: "verb (-ing)",
+    level: "B2",
+    contoh: "She is altering her wedding dress before the ceremony."
+  },
+  { 
+    id: 14, 
+    kata: "INTEGRAL",
+    arti: "sangat penting sebagai bagian yg tak terpisahkan",
+    jenis: "adjective",
+    level: "C1",
+    contoh: "He's an integral part of the team and we can't do without him."
+  },
+  { 
+    id: 15,
+    kata: "RELATING",
+    arti: "berhubungan",
+    jenis: "verb (-ing)",
+    level: "C2",
+    contoh: "The report covers issues relating to local transport."
+  },
+  { 
+    id: 16, 
+    kata: "TRIANGLE",
+    arti: "segitiga",
+    jenis: "noun",
+    level: "B2",
+    contoh: "It was kind of a perfect triangle."
+  },
+  { 
+    id: 17,
+    kata: "TANGLIER",
+    arti: "lebih kusut, lebih rumit",
+    jenis: "adjective (comparative)",
+    level: "C1",
+    contoh: "After sleeping on the bus, my hair felt even tanglier than before"
+  },
+
+  { 
+    id: 18,
+    kata: "EARS",
+    arti: "dua telinga",
+    jenis: "noun (plural)",
+    level: "A1",
+    contoh: "Covers your ears if the music is too loud."
+  },
+  { 
+    id: 19, 
+    kata: "ERAS",
+    arti: "era-era, masa-masa, zaman-zaman",
+    jenis: "noun (plural)",
+    level: "B2",
+    contoh: "The museum displays traditional clothing from different eras of Javanese history."
+  },
+  { 
+    id: 20, 
+    kata: "SEAR",
+    arti: "menghanguskan, menbakar permukaan dengan panas tinggi (umumnya dalam memasak daging)",
+    jenis: "verb",
+    level: "B2",
+    contoh: "Sear the steak for two minutes on each side until a dark crust forms."
+  },
+  { 
+    id: 21, 
+    kata: "SERA",
+    arti: "beberapa serum, serum-serum",
+    jenis: "noun (plural)",
+    level: "C1",
+    contoh: "Antibodies to the virus were commonly detected in sera collected from patients in the region."
+  },
+  { 
+    id: 22, 
+    kata: "ARSE",
+    arti: "pantat, bokong",
+    jenis: "noun",
+    level: "C1",
+    contoh: "I sat on the cold stone bench and now my arse is freezing."
+  },
   
-  { id: 21, kata: "ARES" },
-  { id: 22, kata: "EARS" },
-  { id: 23, kata: "ERAS" },
-  { id: 24, kata: "SEAR" },
-  { id: 25, kata: "RASE" },
-  { id: 26, kata: "SERA" },
-  { id: 27, kata: "ARSE" },
-  
-  { id: 28, kata: "ASTER" },
-  { id: 29, kata: "RATES" },
-  { id: 30, kata: "STARE" },
-  { id: 31, kata: "TASER" },
-  { id: 32, kata: "TEARS" },
-  { id: 33, kata: "RESAT" },
-  { id: 34, kata: "TARES" },
-  { id: 35, kata: "ARETS" },
-  { id: 36, kata: "EARST" },
-  { id: 37, kata: "REAST" },
-  { id: 38, kata: "STEAR" },
-  { id: 39, kata: "STRAE" },
-  { id: 40, kata: "TERAS" }
+  { 
+    id: 23, 
+    kata: "ASTER",
+    arti: "Aster, bunga Aster",
+    jenis: "noun",
+    level: "C1",
+    contoh: "Aster attracts bees and butterflies in late autumn."
+  },
+  { 
+    id: 24, 
+    kata: "RATES",
+    arti: "tingkat, laju, kecepatan",
+    jenis: "noun",
+    level: "B2",
+    contoh: "Crime rates have declined in recent years."
+  },
+  { 
+    id: 25, 
+    kata: "STARE",
+    arti: "Menatap seseorang dengan mata melotot",
+    jenis: "verb",
+    level: "B2",
+    contoh: "Don't stare at people, it's considered rude."
+  },
+  { 
+    id: 26,
+    kata: "TASER",
+    arti: "pistol kejut listrik",
+    jenis: "noun",
+    level: "C1",
+    contoh: "The security officer carried a taser on his utility belt as a non lethal alternative to a firearm."
+  },
+  { 
+    id: 27,  
+    kata: "TEARS",
+    arti: "air mata",
+    jenis: "noun (plural)",
+    level: "B1",
+    contoh: "Why do arguments with you always reduce me to tears."
+  },
+  { 
+    id: 28, 
+    kata: "RESAT",
+    arti: "mengikuti ujian ulang (remidial)",
+    jenis: "verb (V3)",
+    level: "B1",
+    contoh: "He resat the exam in August"
+  }
 ];
 
 function acakHuruf(kata) {
@@ -126,12 +262,19 @@ function gantiHuruf() {
   acakIndex = indexBaru;
   daftarAcak = acakHuruf(DATA_KATA[acakIndex].kata);
   indeksDipilih.length = 0;
+  tertebakGrupIni.length = 0;
   tebakanGrupIni = 0;
   render();
 }
 
+const KUNCI_STORAGE = "anagram_inggris_v1";
+const dataTersimpan = JSON.parse(localStorage.getItem(KUNCI_STORAGE) || "{}");
+
 const indeksDipilih = [];
-const sudahDitebak = [];
+const sudahDitebak = Array.isArray(dataTersimpan.sudahDitebak)
+  ? dataTersimpan.sudahDitebak
+  : [];
+const tertebakGrupIni = [];
 
 const elTertebak = document.querySelector("#daftar-tertebak");
 const elJawaban = document.querySelector("#kolom-jawaban");
@@ -148,12 +291,21 @@ const levelKata = document.getElementById("level");
 const artiKata = document.querySelector("#arti");
 const contohKata = document.getElementById("contoh");
 
-let totalPoin = 0;
+let totalPoin = Number(dataTersimpan.totalPoin) || 0;
 let tebakanGrupIni = 0;
+
+function simpanProgress() {
+  localStorage.setItem(
+    KUNCI_STORAGE,
+    JSON.stringify({
+      sudahDitebak,
+      totalPoin
+    })
+  );
+}
 
 const elPoin = document.querySelector("#nilai-poin");
 const elFlashcard = document.querySelector("#jumlah-flashcard");
-
 
 function render() {
   
@@ -161,7 +313,7 @@ function render() {
   elFlashcard.textContent = sudahDitebak.length;
 
   elTertebak.innerHTML = "";
-  sudahDitebak.forEach((kata) => {
+  tertebakGrupIni.forEach((kata) => {
     const span = document.createElement("span");
     span.className = "badge";
     span.textContent = kata;
@@ -211,6 +363,11 @@ function keFlashPage() {
   partCard.style.display = "block";
 }
 
+function kembali() {
+  partThree.style.display = "block";
+  partCard.style.display = "none";
+}
+
 btnCek.addEventListener("click", () => {
   const tebakan = indeksDipilih.map((i) => daftarAcak[i]).join("");
   const ditemukan = DATA_KATA.find((item) => item.kata === tebakan);
@@ -224,13 +381,15 @@ btnCek.addEventListener("click", () => {
   } else if (ditemukan) {
     totalPoin += 3;
     sudahDitebak.push(tebakan);
+    tertebakGrupIni.push(tebakan);
     tebakanGrupIni += 1;
+    simpanProgress();
     tampilkanPopup(
       `Kata Baru!`,
       `${ditemukan.kata}`,
       `${ditemukan.level}`,
-      `Arti: ${ditemukan.arti}`,
-      `Contoh: ${ditemukan.contoh }`
+      `${ditemukan.arti}`,
+      `${ditemukan.contoh }`
       // HARUS DIPERBAIKI LAGI!!!
     );
   } else {
