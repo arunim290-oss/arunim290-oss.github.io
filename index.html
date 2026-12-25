@@ -74,7 +74,7 @@
     
     <section id="flashPage" class="hidden">
       
-      <h2>Koleksi Flashcard</h2>
+      <h2 class="judul-card">Koleksi Flashcard</h2>
       
       <template id="template-flashcard">
         <div class="flash-card">
@@ -86,18 +86,27 @@
         </div>
       </template>
       
-      <div id="wadahFlashCard" class="flash-card"></div>
-      <button id="btn-kembali" class="kembali">Kembali</button>
+      <div class="flashpage">
+        <div id="wadahFlashCard"></div>
+      </div>
+      <button onclick="kembali()" class="kembali">Kembali</button>
     </section>
 
   <dialog id="popup">
     <p id="judul" class="judul-popup"></p>
-    <h3 id="kata"></h3>
-    <span id="level"></span>
-    <p id="arti"></p><br><br>
-    <p id="contoh"></p>
+    <div class="kata-popup">
+      <h3 id="kata"></h3>
+      <span id="level"></span>
+    </div>
+    <p class="level-kata"></p>
+    <p><b>Artinya :</b> <span id="arti"></span></p>
+    <p>
+      <b>Contoh kalimat :</b><br>
+      <i>"<span id="contoh"></span>"</i>
+    </p>
     <button id="popup-tutup">Tutup</button>
   </dialog>
+  
   </main>
 
   <script src="main.js"></script>
