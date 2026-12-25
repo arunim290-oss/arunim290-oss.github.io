@@ -232,7 +232,7 @@ ol {
 
 .judul-popup {
   margin-top: 5px;
-  margin-bottom: 10px;
+  margin-bottom: 15px;
   font-size: 20px;
   text-align: center;
   font-weight: bold;
@@ -260,4 +260,52 @@ ol {
   padding-top: 0;
 }
 
-.flash-card
+.flash-card {
+  background-color: #2e342f;
+  box-shadow: 5px 4px 20px 2px #6B7F5BB3;
+  color: #f8f6ee;
+  padding: 5px 15px;
+  border-radius: 15px;
+}
+
+.kata-popup {
+  display: flex;
+  justify-content: space-between;
+  align-content: center;
+  align-items: center;
+  gap: 15px
+}
+
+#kata {
+  font-size: 30px;
+  margin: 0;
+  color: #b36f57;
+  border-bottom: 1px dashed #181A18;
+}
+
+#wadahFlashCard {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  justify-content: space-between;
+  gap: 19px;
+}
+
+.kembali {
+  cursor: pointer;
+  background-color: #b36f57;
+  padding: 5px 8px;
+  color: #f8f6ee;
+  font-size: 15px;
+  font-weight: bold;
+  margin: 12px 0;
+}
+
+.judul-card {
+  text-align: center;
+  font-weight: bold;
+  font-size: 25px;
+  color: #b36f57;
+  text-shadow: 1px 2px 0px #2e342f;
+  border: 1px solid #f8f6ee;
+}
