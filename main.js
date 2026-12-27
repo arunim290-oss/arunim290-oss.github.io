@@ -4,13 +4,13 @@ const partThree = document.getElementById("page3");
 const partCard = document.getElementById("flashPage");
 
 function lanjut() {
-  partOne.style.display = "none";
-  partTwo.style.display = "block";
+  partOne.classList.add("hidden");
+  partTwo.classList.remove("hidden");
 }
 
 function mulai() {
-  partTwo.style.display = "none";
-  partThree.style.display = "block";
+  partTwo.classList.add("hidden");
+  partThree.classList.remove("hidden");
 }
 
 const DATA_KATA = [
@@ -20,7 +20,8 @@ const DATA_KATA = [
     arti: "tempat",
     jenis: "noun",
     level: "B2",
-    contoh: "We found a quiet spot near the lake to eat lunch."
+    contoh: "We found a quiet spot near the lake to eat lunch.",
+    artiContoh: "Kami menemukan tempat yang tenang di dekat danau untuk makan siang."
   },
   { 
     id: 2, 
@@ -28,7 +29,8 @@ const DATA_KATA = [
     arti: "panci-panci",
     jenis: "noun",
     level: "B1",
-    contoh: "She washed the dirty pots after dinner."
+    contoh: "She washed the dirty pots after dinner.",
+    artiContoh: "Dia telah nencuci panci-panci kotor setelah makan malam."
   },
   { 
     id: 3, 
@@ -36,7 +38,8 @@ const DATA_KATA = [
     arti: "postingan",
     jenis: "noun",
     level: "B1",
-    contoh: "Did you see her new post about the trip?"
+    contoh: "Did you see her new post about the trip?",
+    artiContoh: "Apakah kamu sudah melihat postingan terbarunya tentang perjalanan itu?"
   },
   { 
     id: 4,
@@ -44,7 +47,8 @@ const DATA_KATA = [
     arti: "berhenti, menghentikan",
     jenis: "verb",
     level: "A1",
-    contoh: "He stopped in front of the shop"
+    contoh: "He stopped in front of the shop.",
+    artiContoh: "Dia berhenti di depan toko."
   },
   { 
     id: 5, 
@@ -52,7 +56,8 @@ const DATA_KATA = [
     arti: "tutup botol/toples",
     jenis: "noun",
     level: "A2",
-    contoh: "Please put the tops back on the jars so the spices stay fresh."
+    contoh: "Please put the tops back on the jars so the spices stay fresh.",
+    artiContoh: "Tolong"
   },
   { 
     id: 6, 
@@ -172,7 +177,7 @@ const DATA_KATA = [
   { 
     id: 20, 
     kata: "SEAR",
-    arti: "menghanguskan, menbakar permukaan dengan panas tinggi (umumnya dalam memasak daging)",
+    arti: "menghanguskan, membakar permukaan dengan panas tinggi (umumnya dalam memasak daging)",
     jenis: "verb",
     level: "B2",
     contoh: "Sear the steak for two minutes on each side until a dark crust forms."
@@ -282,14 +287,20 @@ const elHuruf = document.querySelector("#tombol-huruf");
 const btnHapus = document.querySelector("#btn-hapus");
 const btnCek = document.querySelector("#btn-cek");
 const btnGanti = document.getElementById("gantiKata");
+const resetBtn = document.getElementById("btnReset");
 
 // PERBAIKI LAGI!!!!
 const popup = document.querySelector("#popup");
 const judulPopup = document.getElementById("judul")
 const popupKata = document.querySelector("#kata");
 const levelKata = document.getElementById("level");
+const jenisKata = document.getElementById("jenis");
 const artiKata = document.querySelector("#arti");
 const contohKata = document.getElementById("contoh");
+const popupSudahDitebak = document.getElementById("kataPernahDitebak");
+const infoSudahDitebak = document.getElementById("infoKataYgSdhDitebak");
+
+const salahTebak = document.getElementById("pesanSalah");
 
 let totalPoin = Number(dataTersimpan.totalPoin) || 0;
 let tebakanGrupIni = 0;
@@ -304,8 +315,31 @@ function simpanProgress() {
   );
 }
 
+function resetProgress() {
+  const yakin = confirm("Hapus semua poin, riwayat kata, dan flashcard?");
+  if (!yakin) return;
+  
+  localStorage.removeItem(KUNCI_STORAGE);
+  sudahDitebak.length = 0;
+  tertebakGrupIni.length = 0;
+  indeksDipilih.length = 0;
+  totalPoin = 0;
+  tebakanGrupIni = 0;
+  render();
+  renderFlashcards();
+}
+
+resetBtn.addEventListener("click", resetProgress);
+
 const elPoin = document.querySelector("#nilai-poin");
 const elFlashcard = document.querySelector("#jumlah-flashcard");
+const hurufGrup = DATA_KATA[acakIndex].kata.split("").sort().join("");
+const kataDiGrup = DATA_KATA.filter(
+  (item) => item.kata.split("").sort().join("") === hurufGrup
+);
+const terjawabDiGrup = kataDiGrup.filter((item) => 
+  sudahDitebak.includes(item.kata)
+).length;
 
 function render() {
   
@@ -329,6 +363,8 @@ function render() {
     btn.textContent = huruf;
     btn.disabled = indeksDipilih.includes(indeks);
     btn.addEventListener("click", () => {
+      salahTebak.classList.add("hidden");
+      elJawaban.classList.remove("kolom-salah");
       indeksDipilih.push(indeks);
       render();
     });
@@ -337,14 +373,15 @@ function render() {
   
   btnHapus.disabled = indeksDipilih.length === 0;
   btnCek.disabled = indeksDipilih.length !== daftarAcak.length;
-  btnGanti.disabled = tebakanGrupIni < 2;
+  btnGanti.disabled = tebakanGrupIni < 2 && terjawabDiGrup < kataDiGrup.length;
 }
 
 // PERBAIKI LAGI!!
-function tampilkanPopup(judul, kosaKata, level, wordMeaning, sentExamp) {
+function tampilkanPopup(judul, kosaKata, level, jenis, wordMeaning, sentExamp) {
   judulPopup.textContent = judul;
   popupKata.textContent = kosaKata;
   levelKata.textContent = level || "Belum tersedia";
+  jenisKata.textContent = jenis;
   artiKata.textContent = wordMeaning || "Belum tersedia";
   contohKata.textContent = sentExamp || "Belum tersedia";
   popup.showModal();
@@ -359,13 +396,13 @@ btnGanti.addEventListener("click", gantiHuruf);
 
 function keFlashPage() {
   renderFlashcards();
-  partThree.style.display = "none";
-  partCard.style.display = "block";
+  partThree.classList.add("hidden");
+  partCard.classList.remove("hidden");
 }
 
 function kembali() {
-  partThree.style.display = "block";
-  partCard.style.display = "none";
+  partThree.classList.remove("hidden");
+  partCard.classList.add("hidden");
 }
 
 btnCek.addEventListener("click", () => {
@@ -373,12 +410,11 @@ btnCek.addEventListener("click", () => {
   const ditemukan = DATA_KATA.find((item) => item.kata === tebakan);
   
   if (ditemukan && sudahDitebak.includes(tebakan)) {
-    tampilkanPopup(
-      `Tidak Masalah!`,
-      `Kata ${tebakan} sudah ditebak!`, 
-      "", "", ""
-    );
+    salahTebak.classList.add("hidden");
+    infoSudahDitebak.textContent = `Kata ${tebakan} sudah pernah kamu tebak sebelumnya.`;
+    popupSudahDitebak.showModal();
   } else if (ditemukan) {
+    salahTebak.classList.add("hidden");
     totalPoin += 3;
     sudahDitebak.push(tebakan);
     tertebakGrupIni.push(tebakan);
@@ -388,23 +424,27 @@ btnCek.addEventListener("click", () => {
       `Kata Baru!`,
       `${ditemukan.kata}`,
       `${ditemukan.level}`,
+      `${ditemukan.jenis}`,
       `${ditemukan.arti}`,
       `${ditemukan.contoh }`
       // HARUS DIPERBAIKI LAGI!!!
     );
   } else {
-    tampilkanPopup(
-      "Maaf", 
-      `Kata ${tebakan} tidak pernah ada`, 
-      "Jangan berkecil hati, silahkan mencoba lagi 🤗", "", ""
-    );
+    salahTebak.classList.remove("hidden");
+    elJawaban.classList.remove("kolom-salah");
+    void elJawaban.offsetWidth;
+    elJawaban.classList.add("kolom-salah");
   }
   
   indeksDipilih.length = 0;
   render();
 });
 
-document.querySelector("#popup-tutup").addEventListener("click", () => popup.close());
+document.querySelectorAll(".popup-tutup").forEach((tombol) => {
+  tombol.addEventListener("click", () => {
+    tombol.closest("dialog").close();
+  });
+});
 render();
 
 const templateKartu = document.querySelector("#template-flashcard");
